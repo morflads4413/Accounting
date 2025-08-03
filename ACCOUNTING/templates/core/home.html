@@ -1,0 +1,188 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Welcome - Accounting System{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<div class="hero-section bg-primary text-white py-5 mb-5">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <h1 class="display-4 fw-bold mb-4">
+                    Professional Accounting Made Simple
+                </h1>
+                <p class="lead mb-4">
+                    Streamline your business finances with our comprehensive accounting system. 
+                    Manage transactions, track inventory, process payroll, and generate reports all in one place.
+                </p>
+                {% if not user.is_authenticated %}
+                <div class="d-flex gap-3">
+                    <a href="{% url 'account_signup' %}" class="btn btn-light btn-lg">
+                        <i class="bi bi-person-plus"></i> Get Started
+                    </a>
+                    <a href="{% url 'account_login' %}" class="btn btn-outline-light btn-lg">
+                        <i class="bi bi-box-arrow-in-right"></i> Sign In
+                    </a>
+                </div>
+                {% else %}
+                <a href="{% url 'core:dashboard' %}" class="btn btn-light btn-lg">
+                    <i class="bi bi-speedometer2"></i> Go to Dashboard
+                </a>
+                {% endif %}
+            </div>
+            <div class="col-lg-6 text-center">
+                <i class="bi bi-calculator display-1"></i>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Features Section -->
+<div class="container mb-5">
+    <div class="row text-center mb-5">
+        <div class="col-12">
+            <h2 class="fw-bold">Why Choose Our Accounting System?</h2>
+            <p class="lead text-muted">Everything you need to manage your business finances</p>
+        </div>
+    </div>
+    
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body text-center p-4">
+                    <div class="mb-3">
+                        <i class="bi bi-journal-text text-primary display-4"></i>
+                    </div>
+                    <h5 class="card-title">General Ledger</h5>
+                    <p class="card-text text-muted">
+                        Complete double-entry bookkeeping with chart of accounts, 
+                        journal entries, and transaction management.
+                    </p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body text-center p-4">
+                    <div class="mb-3">
+                        <i class="bi bi-box-seam text-success display-4"></i>
+                    </div>
+                    <h5 class="card-title">Inventory Management</h5>
+                    <p class="card-text text-muted">
+                        Track products, manage stock levels, process purchase orders, 
+                        and monitor inventory movements.
+                    </p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body text-center p-4">
+                    <div class="mb-3">
+                        <i class="bi bi-people text-info display-4"></i>
+                    </div>
+                    <h5 class="card-title">Payroll Processing</h5>
+                    <p class="card-text text-muted">
+                        Manage employees, track time sheets, calculate payroll, 
+                        and handle tax deductions automatically.
+                    </p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body text-center p-4">
+                    <div class="mb-3">
+                        <i class="bi bi-graph-up text-warning display-4"></i>
+                    </div>
+                    <h5 class="card-title">Financial Reports</h5>
+                    <p class="card-text text-muted">
+                        Generate balance sheets, income statements, cash flow reports, 
+                        and custom financial analysis.
+                    </p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body text-center p-4">
+                    <div class="mb-3">
+                        <i class="bi bi-shield-check text-danger display-4"></i>
+                    </div>
+                    <h5 class="card-title">Security & Compliance</h5>
+                    <p class="card-text text-muted">
+                        Bank-level security, audit trails, user permissions, 
+                        and compliance with accounting standards.
+                    </p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body text-center p-4">
+                    <div class="mb-3">
+                        <i class="bi bi-cloud-check text-secondary display-4"></i>
+                    </div>
+                    <h5 class="card-title">Cloud-Based</h5>
+                    <p class="card-text text-muted">
+                        Access your data anywhere, anytime. Automatic backups, 
+                        real-time synchronization, and mobile-friendly interface.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Statistics Section -->
+<div class="bg-light py-5 mb-5">
+    <div class="container">
+        <div class="row text-center">
+            <div class="col-md-3 mb-3">
+                <div class="h2 fw-bold text-primary">1000+</div>
+                <p class="text-muted">Active Users</p>
+            </div>
+            <div class="col-md-3 mb-3">
+                <div class="h2 fw-bold text-success">50+</div>
+                <p class="text-muted">Countries</p>
+            </div>
+            <div class="col-md-3 mb-3">
+                <div class="h2 fw-bold text-info">99.9%</div>
+                <p class="text-muted">Uptime</p>
+            </div>
+            <div class="col-md-3 mb-3">
+                <div class="h2 fw-bold text-warning">24/7</div>
+                <p class="text-muted">Support</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- CTA Section -->
+<div class="container mb-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8 text-center">
+            <h3 class="fw-bold mb-4">Ready to Transform Your Accounting?</h3>
+            <p class="lead text-muted mb-4">
+                Join thousands of businesses that trust our accounting system 
+                to manage their finances efficiently and accurately.
+            </p>
+            {% if not user.is_authenticated %}
+            <a href="{% url 'account_signup' %}" class="btn btn-primary btn-lg">
+                <i class="bi bi-rocket-takeoff"></i> Start Free Trial
+            </a>
+            {% else %}
+            <a href="{% url 'core:dashboard' %}" class="btn btn-primary btn-lg">
+                <i class="bi bi-speedometer2"></i> Access Dashboard
+            </a>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %} 
